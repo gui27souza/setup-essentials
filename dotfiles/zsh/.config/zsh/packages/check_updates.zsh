@@ -115,10 +115,11 @@ check_updates() {
     }
 
     echo ""
-    log_obs "💡 Cores: ${L_BOLD}${L_CYAN}Ciano${L_RESET} = pacote explícito | ${L_WHITE}Branco${L_RESET} = dependência"
-    log_warn "⚠️  $total_updates atualizações pendentes ($repo_updates oficial, $aur_updates AUR)."
 
     if (( critical_count > 0 )); then
+        log_warn "⚠️  $total_updates atualizações pendentes ($repo_updates oficial, $aur_updates AUR)."
         log_error "🚨 Atenção: $critical_count pacote(s) crítico(s) na fila (recomendado reboot após atualizar)."
+    else
+        log_info "▶️  $total_updates atualizações pendentes ($repo_updates oficial, $aur_updates AUR)."
     fi
 }
