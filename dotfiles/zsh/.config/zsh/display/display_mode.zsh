@@ -19,7 +19,7 @@ display_mode() {
     if [[ "$XDG_CURRENT_DESKTOP" == "Hyprland" ]]; then
         case "$MODE" in
             primary)
-                hyprctl keyword monitor "$MON_MAIN, ${RES_MAIN}Hz, 0x0, 1.25" > /dev/null
+                hyprctl keyword monitor "$MON_MAIN, ${RES_MAIN}Hz, 0x0, 1" > /dev/null
                 hyprctl keyword monitor "$MON_SEC, disable" > /dev/null
                 ;;
             secondary)
@@ -28,7 +28,7 @@ display_mode() {
                 ;;
             dual)
                 hyprctl keyword monitor "$MON_SEC, ${RES_SEC}Hz, 0x362, 1" > /dev/null
-                hyprctl keyword monitor "$MON_MAIN, ${RES_MAIN}Hz, 1920x0, 1.25" > /dev/null
+                hyprctl keyword monitor "$MON_MAIN, ${RES_MAIN}Hz, 1920x0, 1" > /dev/null
                 ;;
             *)
                 echo "Modo inválido: $MODE. Use primary, secondary ou dual."
@@ -38,14 +38,16 @@ display_mode() {
     elif [[ "$XDG_CURRENT_DESKTOP" == "KDE" || "$XDG_CURRENT_DESKTOP" == "KDE Plasma" ]]; then
         case "$MODE" in
             primary)
-                kscreen-doctor output.$MON_MAIN.enable output.$MON_MAIN.mode.$RES_MAIN output.$MON_SEC.disable > /dev/null
+                kscreen-doctor output.$MON_MAIN.enable output.$MON_MAIN.mode.$RES_MAIN output.$MON_MAIN.scale.1 \
+                               output.$MON_SEC.disable > /dev/null
                 ;;
             secondary)
-                kscreen-doctor output.$MON_MAIN.disable output.$MON_SEC.enable output.$MON_SEC.mode.$RES_SEC > /dev/null
+                kscreen-doctor output.$MON_MAIN.disable \
+                               output.$MON_SEC.enable output.$MON_SEC.mode.$RES_SEC output.$MON_SEC.scale.1 > /dev/null
                 ;;
             dual)
                 kscreen-doctor output.$MON_SEC.enable output.$MON_SEC.mode.$RES_SEC output.$MON_SEC.scale.1 output.$MON_SEC.position.0,362 \
-                               output.$MON_MAIN.enable output.$MON_MAIN.mode.$RES_MAIN output.$MON_MAIN.scale.1.25 output.$MON_MAIN.position.1920,0 > /dev/null
+                               output.$MON_MAIN.enable output.$MON_MAIN.mode.$RES_MAIN output.$MON_MAIN.scale.1 output.$MON_MAIN.position.1920,0 > /dev/null
                 ;;
             *)
                 echo "Modo inválido: $MODE. Use primary, secondary ou dual."
