@@ -9,20 +9,12 @@
 			"path": "../../../Faculdade/8-semestre"
 		},
 		{
-			"name": "mqam",
-			"path": "../../../Faculdade/8-semestre/mqam"
-		},
-		{
 			"name": "ia",
 			"path": "../../../Faculdade/8-semestre/ia"
 		},
 		{
 			"name": "esi-1",
 			"path": "../../../Faculdade/8-semestre/esi-1"
-		},
-		{
-			"name": "gpti",
-			"path": "../../../Faculdade/8-semestre/gpti"
 		}
 	],
 	"settings": {}
