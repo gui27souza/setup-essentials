@@ -1,6 +1,11 @@
 {
 	"folders": [
 		{
+			"name": "Estudos-OpenGL",
+			"path": "../../../Estudos-OpenGL"
+		},
+		{
+			"name": "WFC_HEX",
 			"path": "../../../WFC_HEX"
 		}
 	],
